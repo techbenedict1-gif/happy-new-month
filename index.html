@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Month</title>
+    <meta name="theme-color" content="#f8eee7" />
+    <style>
+      :root {
+        --ink: #2c2522;
+        --muted: #776860;
+        --cream: #f8eee7;
+        --blush: #edaa9e;
+        --rose: #c96f67;
+        --gold: #c69a54;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9), transparent 24rem),
+          linear-gradient(135deg, #faf5ef 0%, var(--cream) 100%);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 48px 24px;
+        isolation: isolate;
+      }
+
+      .sun {
+        position: absolute;
+        z-index: -1;
+        width: min(36vw, 470px);
+        aspect-ratio: 1;
+        right: -10%;
+        top: -18%;
+        border-radius: 50%;
+        background: rgba(238, 180, 137, 0.18);
+        filter: blur(1px);
+      }
+
+      .card {
+        position: relative;
+        width: min(920px, 92vw);
+        min-height: 610px;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        background: rgba(255, 251, 247, 0.88);
+        border: 1px solid rgba(164, 128, 106, 0.16);
+        border-radius: 32px;
+        box-shadow: 0 30px 80px rgba(95, 68, 53, 0.12);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: clamp(42px, 7vw, 82px);
+      }
+
+      .eyebrow {
+        margin: 0 0 24px;
+        color: var(--rose);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 520px;
+        margin: 0;
+        font-size: clamp(52px, 7vw, 88px);
+        font-weight: 400;
+        line-height: 0.93;
+        letter-spacing: -0.055em;
+      }
+
+      h1 em {
+        display: block;
+        color: var(--rose);
+        font-weight: 400;
+      }
+
+      .message {
+        max-width: 460px;
+        margin: 28px 0 34px;
+        color: var(--muted);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(15px, 1.5vw, 18px);
+        line-height: 1.75;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 15px 22px;
+        color: #fff;
+        background: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(44, 37, 34, 0.16);
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        background: var(--rose);
+      }
+
+      button:focus-visible {
+        outline: 3px solid rgba(201, 111, 103, 0.35);
+        outline-offset: 4px;
+      }
+
+      .art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 610px;
+        background: #dfaaa1;
+        overflow: hidden;
+      }
+
+      .art::before {
+        content: "";
+        position: absolute;
+        width: 370px;
+        height: 470px;
+        border-radius: 50% 50% 46% 46%;
+        background: linear-gradient(145deg, #f3c7b8 0%, #dea096 100%);
+        transform: translateY(25px) rotate(6deg);
+      }
+
+      .moon {
+        position: absolute;
+        z-index: 2;
+        width: 158px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff5df;
+        box-shadow: 0 18px 50px rgba(255, 247, 223, 0.45);
+        top: 18%;
+        right: 14%;
+      }
+
+      .moon::after {
+        content: "";
+        position: absolute;
+        width: 138px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #dfaaa1;
+        left: -42px;
+        top: -18px;
+      }
+
+      .petals {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+      }
+
+      .petal {
+        --x: 0px;
+        --y: 0px;
+        --r: 0deg;
+        position: absolute;
+        left: calc(50% + var(--x));
+        top: calc(70% + var(--y));
+        width: 31px;
+        height: 54px;
+        border-radius: 100% 0 100% 0;
+        background: #fff3e8;
+        transform: translate(-50%, -50%) rotate(var(--r));
+        opacity: 0.9;
+        box-shadow: 0 8px 15px rgba(138, 88, 78, 0.09);
+      }
+
+      .petal:nth-child(1) { --x: -85px; --y: -20px; --r: 24deg; }
+      .petal:nth-child(2) { --x: 8px; --y: 24px; --r: 112deg; }
+      .petal:nth-child(3) { --x: 72px; --y: -14px; --r: 213deg; }
+      .petal:nth-child(4) { --x: -22px; --y: -70px; --r: 296deg; }
+      .petal:nth-child(5) { --x: 92px; --y: 58px; --r: 42deg; }
+      .petal:nth-child(6) { --x: -105px; --y: 67px; --r: 178deg; }
+      .petal:nth-child(7) { --x: 18px; --y: 82px; --r: 255deg; }
+
+      .spark {
+        position: absolute;
+        z-index: 4;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff8dc;
+        box-shadow:
+          60px 70px 0 #fff8dc,
+          -42px 130px 0 #fff8dc,
+          105px -86px 0 #fff8dc,
+          -80px -130px 0 #fff8dc;
+        opacity: 0.75;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        z-index: 10;
+        transform: translate(-50%, 30px);
+        padding: 13px 18px;
+        border-radius: 999px;
+        color: #fff;
+        background: rgba(44, 37, 34, 0.92);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 220ms ease;
+      }
+
+      .toast.show {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 18px;
+        }
+
+        .card {
+          width: 100%;
+          min-height: auto;
+          grid-template-columns: 1fr;
+          border-radius: 24px;
+        }
+
+        .copy {
+          padding: 42px 34px 38px;
+        }
+
+        h1 {
+          font-size: clamp(48px, 16vw, 70px);
+        }
+
+        .art {
+          min-height: 310px;
+        }
+
+        .art::before {
+          width: 240px;
+          height: 280px;
+        }
+
+        .moon {
+          width: 112px;
+          top: 12%;
+          right: 12%;
+        }
+
+        .moon::after {
+          width: 96px;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .petal {
+          animation: drift 5s ease-in-out infinite alternate;
+        }
+
+        .petal:nth-child(2n) {
+          animation-delay: -2s;
+        }
+
+        .moon {
+          animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+          from { transform: translate(-50%, -50%) rotate(var(--r)); }
+          to { transform: translate(-50%, -66%) rotate(calc(var(--r) + 14deg)); }
+        }
+
+        @keyframes float {
+          50% { transform: translateY(-8px); }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="sun"></div>
+      <section class="card" aria-label="Happy new month greeting">
+        <div class="copy">
+          <p class="eyebrow">A fresh beginning</p>
+          <h1>Happy <em>New Month!</em></h1>
+          <p class="message">
+            May these new days unfold with peace, purpose, and unexpected joy.
+            Here’s to beautiful beginnings and all the good still on its way.
+          </p>
+          <button id="wishButton" type="button">Send a little joy</button>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="spark"></div>
+          <div class="petals">
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+            <span class="petal"></span>
+          </div>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status">A little joy is on its way ✨</div>
+    </main>
+
+    <script>
+      const button = document.getElementById("wishButton");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      button.addEventListener("click", () => {
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+      });
+    </script>
+  </body>
+</html>

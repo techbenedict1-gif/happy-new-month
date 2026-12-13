@@ -24,6 +24,10 @@
         box-sizing: border-box;
       }
 
+      html {
+        overflow-x: clip;
+      }
+
       body {
         margin: 0;
         min-height: 100vh;
@@ -61,7 +65,7 @@
         width: min(920px, 92vw);
         min-height: 610px;
         display: grid;
-        grid-template-columns: 1.08fr 0.92fr;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
         background: rgba(255, 251, 247, 0.88);
         border: 1px solid rgba(164, 128, 106, 0.16);
         border-radius: 32px;
@@ -75,6 +79,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
+        min-width: 0;
         padding: clamp(42px, 7vw, 82px);
       }
 
@@ -268,6 +273,10 @@
 
         h1 {
           font-size: clamp(48px, 16vw, 70px);
+        }
+
+        h1 em {
+          white-space: normal;
         }
 
         .art {

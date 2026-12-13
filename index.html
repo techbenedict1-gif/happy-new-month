@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy New Month</title>
+    <meta
+      name="description"
+      content="A little reminder that every new month brings fresh hope, purpose, and joy."
+    />
     <meta name="theme-color" content="#f8eee7" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         --ink: #2c2522;
@@ -86,7 +91,7 @@
       h1 {
         max-width: 520px;
         margin: 0;
-        font-size: clamp(52px, 7vw, 88px);
+        font-size: clamp(52px, 6vw, 76px);
         font-weight: 400;
         line-height: 0.93;
         letter-spacing: -0.055em;
@@ -96,6 +101,7 @@
         display: block;
         color: var(--rose);
         font-weight: 400;
+        white-space: nowrap;
       }
 
       .message {
@@ -317,7 +323,7 @@
             May these new days unfold with peace, purpose, and unexpected joy.
             Here’s to beautiful beginnings and all the good still on its way.
           </p>
-          <button id="wishButton" type="button">Send a little joy</button>
+          <button id="wishButton" type="button">Share this greeting</button>
         </div>
         <div class="art" aria-hidden="true">
           <div class="moon"></div>
@@ -342,10 +348,40 @@
       let toastTimer;
 
       button.addEventListener("click", () => {
+        shareGreeting();
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-      });
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      async function shareGreeting() {
+        const title = "Happy New Month!";
+        const url = window.location.href;
+
+        if (navigator.share && window.location.protocol !== "file:") {
+          try {
+            await navigator.share({ title, text: "Wishing you a month full of peace, purpose, and joy.", url });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+
+        try {
+          await navigator.clipboard.writeText(
+            window.location.protocol === "file:" ? title : `${title}\n${url}`,
+          );
+          showToast(window.location.protocol === "file:"
+            ? "Greeting copied—paste it into a message!"
+            : "Greeting link copied—send it to someone!");
+        } catch {
+          showToast("Copy the page address from your browser to share this greeting.");
+        }
+      }
     </script>
   </body>
 </html>

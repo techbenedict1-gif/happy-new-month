@@ -143,6 +143,8 @@
         position: relative;
         display: grid;
         place-items: center;
+        width: 100%;
+        min-width: 0;
         min-height: 610px;
         background: #dfaaa1;
         overflow: hidden;
@@ -339,7 +341,7 @@
           </div>
         </div>
       </section>
-      <div class="toast" id="toast" role="status">A little joy is on its way ✨</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
 
     <script>
